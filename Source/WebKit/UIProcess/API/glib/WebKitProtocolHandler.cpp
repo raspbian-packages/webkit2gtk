@@ -757,7 +757,7 @@ void WebKitProtocolHandler::handleGPU(WebKitURISchemeRequest* request, RenderPro
         if (hasEGLContext)
             addEGLInfo(hardwareAccelerationObject);
     } else {
-#if PLATFORM(GTK)
+#if PLATFORM(GTK) && USE(LIBDRM)
         addTableRow(hardwareAccelerationObject, "Buffer format"_s, renderBufferDescription(request));
 #endif
     }
